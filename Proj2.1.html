@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mad Libs Game</title>
+
+<style>
+
+body{
+    background-color: cyan;
+    font-family: Arial;
+    text-align:center;
+}
+
+input{
+    width:250px;
+    height:35px;
+    font-size:18px;
+    margin:8px;
+}
+
+#output{
+    margin-top:30px;
+    font-size:24px;
+}
+
+</style>
+
+<script>
+
+function nextBox(event, nextId){
+    if(event.key === "Enter"){
+        event.preventDefault();
+        document.getElementById(nextId).focus();
+    }
+}
+
+function createStory(){
+
+let adjective1 = document.getElementById("adj1").value;
+let noun1 = document.getElementById("noun1").value;
+let adjective2 = document.getElementById("adj2").value;
+let adjective4 = document.getElementById("adj4").value;
+let adjective3 = document.getElementById("adj3").value;
+
+let story =
+"Today I went to a " + adjective1 + " zoo.<br><br>" +
+"In an exhibit, I saw a " + noun1 + ".<br><br>" +
+"The " + noun1 + " was " + adjective2 + " and " + adjective4 + ".<br><br>" +
+"I was " + adjective3 + ".";
+
+document.getElementById("output").innerHTML = story;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Mad Libs Game</h2>
+
+<input id="adj1" placeholder="Enter adjective"
+onkeydown="nextBox(event,'noun1')"><br>
+
+<input id="noun1" placeholder="Enter noun"
+onkeydown="nextBox(event,'adj2')"><br>
+
+<input id="adj2" placeholder="Enter adjective"
+onkeydown="nextBox(event,'adj4')"><br>
+
+<input id="adj4" placeholder="Enter adjective"
+onkeydown="nextBox(event,'adj3')"><br>
+
+<input id="adj3" placeholder="Enter adjective"
+onkeydown="nextBox(event,'btn')"><br>
+
+<br>
+<button id="btn" onclick="createStory()">Create Story</button>
+
+<div id="output"></div>
+
+</body>
+</html>
